@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Layoff Ledger — Trends{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div class="hero-eyebrow">03 · PATTERNS OVER TIME</div>
+  <h1>How the cuts move year over year</h1>
+  <p>Same months, different years, laid side by side — plus the running total and which industries are driving each wave.</p>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <span class="panel-title">Month-by-month, year over year</span>
+    <span class="panel-note" id="yoy-legend"></span>
+  </div>
+  <div class="chart-box"><canvas id="chart-yoy"></canvas></div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Cumulative total</span>
+      <span class="panel-note">RUNNING SUM, ALL RECORDS</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-cumulative"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Leading industries, by year</span>
+      <span class="panel-note">TOP 6 OVERALL</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-industry-year"></canvas></div>
+  </div>
+</div>
+
+<p class="footnote">
+  Year-over-year comparison uses calendar months regardless of when data collection began, so early months in the
+  first tracked year may look artificially low — the tracker itself was still ramping up.
+</p>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/trends.js') }}"></script>
+{% endblock %}

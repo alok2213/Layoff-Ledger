@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Layoff Ledger — Companies{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div class="hero-eyebrow">02 · THE FULL LEDGER</div>
+  <h1>Every filing, searchable</h1>
+  <p>Search by company, filter by industry, country, funding stage or year, and sort any column. This is the raw record behind every chart on the dashboard.</p>
+</div>
+
+<div class="panel">
+  <div class="table-toolbar">
+    <input class="tb-input" id="f-search" type="text" placeholder="Search company…" autocomplete="off">
+    <select class="tb-select" id="f-industry"><option value="">All industries</option></select>
+    <select class="tb-select" id="f-country"><option value="">All countries</option></select>
+    <select class="tb-select" id="f-stage"><option value="">All stages</option></select>
+    <select class="tb-select" id="f-year"><option value="">All years</option></select>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th data-key="company">Company</th>
+          <th data-key="date" class="sorted">Date</th>
+          <th data-key="num_laid_off">Laid off</th>
+          <th data-key="percentage_laid_off">% of staff</th>
+          <th data-key="industry">Industry</th>
+          <th>Stage</th>
+          <th data-key="country">Country</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="7" class="empty-state">Loading filings…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-foot">
+    <span id="table-count">—</span>
+    <div class="pager">
+      <button id="pg-prev">← Prev</button>
+      <span id="pg-label" style="align-self:center;">page 1</span>
+      <button id="pg-next">Next →</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/companies.js') }}"></script>
+{% endblock %}

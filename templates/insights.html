@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Layoff Ledger — Insights{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div class="hero-eyebrow">04 · BEYOND THE HEADLINE NUMBER</div>
+  <h1>Severity isn't just headcount</h1>
+  <p>A 4,000-person cut at a 200,000-person company reads very differently from 40 people out of a 40-person startup. The
+  <strong style="color:var(--paper);">Severity Index</strong> below blends both, so shutdowns don't get lost next to megacap layoffs.</p>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Highest severity events</span>
+      <span class="panel-note">BLENDED PERCENTILE, 0–100</span>
+    </div>
+    <ul class="rank-list" id="severity-list">
+      <li class="skeleton">Loading…</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Funding raised vs. % of staff cut</span>
+      <span class="panel-note">SAMPLED FILINGS</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-scatter"></canvas></div>
+    <p style="font-family:var(--mono); font-size:11px; color:var(--paper-faint); margin-top:10px;">
+      Log scale on funding. Points near the top-right raised the most and still cut deep.
+    </p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <span class="panel-title">Funding stage × cut size</span>
+    <span class="panel-note">FILING COUNT</span>
+  </div>
+  <div class="heatmap-wrap">
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+  <div class="legend" style="margin-top:14px;">
+    <span><span class="sw" style="background:var(--rule-soft);"></span>0 filings</span>
+    <span><span class="sw" style="background:var(--rust-dim);"></span>low</span>
+    <span><span class="sw" style="background:var(--rust);"></span>high</span>
+  </div>
+</div>
+
+<p class="footnote">
+  Severity Index is an original metric for this project, not part of the source dataset — it exists to surface
+  smaller, near-total shutdowns that a pure headcount ranking would bury under big-company cuts.
+</p>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}

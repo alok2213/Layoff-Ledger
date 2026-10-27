@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Layoff Ledger — Dashboard{% endblock %}
+{% block content %}
+
+<div class="ticker" id="ticker">
+  <div class="ticker-inner" id="ticker-inner">
+    <span class="skeleton">Loading recent filings…</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">DASHBOARD · UPDATED THROUGH <span id="hero-date">—</span></div>
+  <h1><span class="figure" id="hero-total">—</span> tech jobs cut, tracked one filing at a time.</h1>
+  <p class="lede">A running ledger of confirmed tech-sector layoffs — who cut, how many, and where — built from a cleaned, deduplicated export of the layoffs.fyi dataset.</p>
+</div>
+
+<div class="kpi-row" id="kpi-row">
+  <div class="kpi skeleton">Loading key figures…</div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <span class="panel-title">Top layoffs, by company &amp; region</span>
+    <div class="seg-toggle" id="cr-toggle">
+      <button class="seg-btn active" data-n="10">TOP 10</button>
+      <button class="seg-btn" data-n="16">TOP 16</button>
+    </div>
+  </div>
+  <div class="chart-box tall"><canvas id="chart-company-region"></canvas></div>
+  <div class="region-legend" id="region-legend"></div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Monthly headcount cut</span>
+      <span class="panel-note" id="trend-note">YEAR OVER YEAR</span>
+    </div>
+    <div class="chart-box grow"><canvas id="chart-trend"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Top companies, by people affected</span>
+      <span class="panel-note">ALL-TIME</span>
+    </div>
+    <ul class="rank-list" id="rank-companies">
+      <li class="skeleton">Loading…</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid-3">
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">By industry</span></div>
+    <div class="chart-box short"><canvas id="chart-industry"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">By country</span></div>
+    <div class="chart-box short"><canvas id="chart-country"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">By funding stage</span></div>
+    <div class="chart-box short"><canvas id="chart-stage"></canvas></div>
+  </div>
+</div>
+
+<p class="footnote">
+  Figures reflect only events with a confirmed headcount in the source filing; reports with a percentage but no
+  absolute number are excluded from totals. "Stage" reflects the company's last known funding round at the time of the cut.
+</p>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

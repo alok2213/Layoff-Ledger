@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Layoff Ledger{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a href="/" class="brand">Layoff<br><span>Ledger</span></a>
+    <span class="brand-sub">TECH WORKFORCE DATA · 2020–2026</span>
+
+    <nav class="nav-group">
+      <a href="/" class="nav-link {{ 'active' if active=='dashboard' }}"><span class="n">01</span> Dashboard</a>
+      <a href="/companies" class="nav-link {{ 'active' if active=='companies' }}"><span class="n">02</span> Companies</a>
+      <a href="/trends" class="nav-link {{ 'active' if active=='trends' }}"><span class="n">03</span> Trends</a>
+      <a href="/insights" class="nav-link {{ 'active' if active=='insights' }}"><span class="n">04</span> Insights</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="dot">●</span> Source: layoffs.fyi mirror<br>
+      Cleaned &amp; aggregated locally<br>
+      Built with Flask + pandas
+    </div>
+  </aside>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
